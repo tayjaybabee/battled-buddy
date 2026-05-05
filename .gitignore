@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Arduino
+*.elf
+*.hex
+*.bin
+
+# IDE and editor files
+.idea/
+.vscode/
+*.code-workspace
+
+# OS noise
+Thumbs.db
+.DS_Store
