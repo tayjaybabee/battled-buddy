@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a bug in the Python sender, packaging, or Arduino display workflow.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, and board model if relevant.
+      placeholder: Windows 11, Python 3.12, Arduino UNO R4 WiFi
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: What command did you run?
+      placeholder: poetry run battled-buddy --list-ports
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or output
+      description: Paste the relevant traceback or CLI output.
+      render: text

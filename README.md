@@ -1,87 +1,90 @@
 # BattLED Buddy
 
-Temporary working title for a tiny hardware/software project that turns a laptop battery into a live Arduino LED matrix display.
+`BattLED Buddy` is the temporary working title for a small hardware/software
+project that turns a laptop battery into a live Arduino LED matrix display.
 
-This repo currently contains:
+It includes:
 
-- A Python sender script that reads the host machine's battery status and sends updates over USB serial.
-- An Arduino sketch that renders battery percentage and charging state on the board's LED matrix.
+- a packaged Python host app that reads battery status and sends updates over
+  USB serial
+- an Arduino sketch that renders battery percentage and charging state on the
+  LED matrix
 
-## What It Does
+## Features
 
-The host computer sends serial messages in this format:
+- Reads host battery percentage and charging state with `psutil`
+- Sends newline-delimited serial updates to the Arduino
+- Auto-detects likely Arduino serial ports
+- Supports `--list-ports`, `--send-once`, `--dry-run`, and `--version`
+- Displays battery percentage, charging animation, low-battery blinking, and a
+  timeout message on the Arduino side
 
-```text
-percentage,charging
-```
+## Install
 
-Example:
-
-```text
-73,1
-```
-
-The Arduino sketch receives those messages and shows:
-
-- a left-to-right battery fill bar
-- the numeric battery percentage
-- a charging animation
-- low-battery blinking when unplugged
-- a `Check sender...` scroll message when no valid updates arrive
-
-## Current Status
-
-This is still an early prototype, not yet a fully packaged application.
-
-Current source files:
-
-- `battery_sender.py`
-- `BatteryMatrixDisplay.ino/BatteryMatrixDisplay.ino.ino`
-
-## Requirements
-
-### Python side
-
-- Python 3.10+ recommended
-- `psutil`
-- `pyserial`
-
-Install dependencies manually for now:
+### Poetry
 
 ```bash
-pip install psutil pyserial
+poetry install --with dev
+poetry run battled-buddy --help
 ```
 
-### Arduino side
+### Plain pip
 
-- An Arduino board with the LED matrix used by this sketch
-- Arduino IDE with the appropriate board support installed
-- `Arduino_LED_Matrix` library support available in the board environment
+```bash
+pip install .
+battled-buddy --help
+```
 
 ## Quick Start
 
-1. Open the Arduino sketch in the Arduino IDE:
+1. Flash the Arduino sketch at `BatteryMatrixDisplay.ino/BatteryMatrixDisplay.ino.ino`.
+2. Connect the board over USB.
+3. Find the port:
 
-   `BatteryMatrixDisplay.ino/BatteryMatrixDisplay.ino.ino`
+   ```bash
+   poetry run battled-buddy --list-ports
+   ```
 
-2. Flash it to the board.
-3. Connect the board over USB.
-4. Run the Python sender:
+4. Run a one-shot dry test:
 
-```bash
-python battery_sender.py --port COM7
-```
+   ```bash
+   poetry run battled-buddy --dry-run --send-once
+   ```
 
-You can also test the host side without serial output:
+5. Start continuous updates:
 
-```bash
-python battery_sender.py --dry-run
-```
+   ```bash
+   poetry run battled-buddy --port COM7
+   ```
 
-## Roadmap
+## Project Layout
 
-The packaging and documentation plan lives in [TASKLIST.md](./TASKLIST.md).
+- `battled_buddy/`: packaged Python app
+- `BatteryMatrixDisplay.ino/`: Arduino sketch
+- `docs/`: setup and development docs
+- `tests/`: automated tests
+
+## Documentation
+
+- [Installation](./docs/installation.md)
+- [Arduino Setup](./docs/arduino-setup.md)
+- [Serial Protocol](./docs/serial-protocol.md)
+- [Development](./docs/development.md)
+- [Contributing](./CONTRIBUTING.md)
+
+## Release Hygiene
+
+This repo follows explicit release hygiene rules:
+
+- code changes headed to `main` must update `CHANGELOG.md`
+- code changes headed to `main` must bump the version in
+  `pyproject.toml`, `setup.py`, and `battled_buddy/__init__.py`
+
+Those rules are enforced socially through repo docs and mechanically through
+tests.
 
 ## Temporary Naming Note
 
-`BattLED Buddy` is a placeholder name for now. If we rename the project later, the repo structure and docs can be updated along with package metadata and release assets.
+`BattLED Buddy` is a placeholder name for now. If you want a different final
+name later, the package metadata, docs, and repo text can all be updated in one
+cleanup pass.

@@ -1,0 +1,38 @@
+[tool.poetry]
+name = "battled-buddy"
+version = "0.1.0-dev.1"
+description = "Send laptop battery status to an Arduino LED matrix display."
+authors = ["Taylor B. <t.blackstone@inspyre.tech>"]
+readme = "README.md"
+license = "MIT"
+keywords = ["arduino", "battery", "serial", "led-matrix", "hardware"]
+homepage = "https://github.com/tayjaybabee/battled-buddy"
+repository = "https://github.com/tayjaybabee/battled-buddy"
+
+[tool.poetry.dependencies]
+python = ">=3.10,<4.0"
+psutil = ">=7.0,<8.0"
+pyserial = ">=3.5,<4.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.2"
+ruff = "^0.13.1"
+
+[tool.poetry.scripts]
+battled-buddy = "battled_buddy.cli:main"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

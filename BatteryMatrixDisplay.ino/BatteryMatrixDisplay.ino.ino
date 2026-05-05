@@ -1,6 +1,6 @@
 /*
  * Author: Taylor B. | Inspyre-Softworks
- * Project: UNO Q Laptop Battery Matrix
+ * Project: BattLED Buddy
  * File: BatteryMatrixDisplay.ino
  *
  * Description:
